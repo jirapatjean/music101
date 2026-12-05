@@ -2,7 +2,7 @@
 (()=>{
 const M=()=>window.M101||{};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeNext=n=>{n=n||'';return /^\/(?!\/)[\w\-./%]*$/.test(n)&&!n.startsWith('/api')?n:'/learn/drums'};
+const safeNext=n=>{n=n||'';return /^\/(?!\/)[\w\-./%]*$/.test(n)&&!n.startsWith('/api')?n:'/learn'};
 const qs=()=>new URLSearchParams(location.search);
 const NAMES={drums:'กลอง',guitar:'กีตาร์',bass:'เบส',piano:'เปียโน',all:'ทุกเครื่องดนตรี'};
 const ROUTES={'/join':'join','/register':'register','/login':'login','/account':'account','/join/test-checkout':'testpay'};
@@ -11,11 +11,11 @@ const grantLabel=g=>g.type==='all'?'ทุกเครื่องดนตร�
 
 function join(){const m=M(),cfg=(m.config&&m.config.pricing&&m.config.pricing.display)||{title:'ราคาเร็ว ๆ นี้',text:''};const inUser=!!m.user;
 return `<section class="m101-hero">
- <p class="eyebrow">MUSIC101 · กลอง กีตาร์ เบส เปียโน</p>
+ <p class="eyebrow">Music 101 · กลอง กีตาร์ เปียโน เบส</p>
  <h1>เริ่มเล่นดนตรีจากศูนย์<br>แบบมือใหม่สอนมือใหม่</h1>
  <p class="m101-lead">ไม่ต้องอ่านโน้ตเป็น ไม่ต้องมีพื้นฐานมาก่อน</p>
  <p>Music 101 คือที่เรียนกลอง กีตาร์ เบส และเปียโน สำหรับคนที่เพิ่งเริ่มจริง ๆ เราเริ่มจากลงมือเล่นก่อน ทฤษฎีค่อยตามมาเมื่อเพลงต้องใช้</p>
- <div class="m101-ctaRow">${inUser?`<a class="primary" href="/learn/drums">ไปเรียนต่อ</a><a class="outline" href="/account">บัญชีของฉัน</a>`:`<a class="primary" href="/learn/drums/1.1">ลองเรียนบทแรกเลย</a><a class="outline" href="/register?next=/learn/drums">สมัครฟรี</a><a class="outline" href="/login">เข้าสู่ระบบ</a>`}</div>
+ <div class="m101-ctaRow">${inUser?`<a class="primary" href="/learn">ไปเรียนต่อ</a><a class="outline" href="/account">บัญชีของฉัน</a>`:`<a class="primary" href="/learn">ลองเรียนบทแรกเลย</a><a class="outline" href="/register?next=/learn">สมัครฟรี</a><a class="outline" href="/login">เข้าสู่ระบบ</a>`}</div>
 </section>
 <section class="m101-block" id="clips"><h2>ลองดูคลิปตัวอย่างก่อน</h2>
  <div class="m101-clipGrid">${['กลอง','กีตาร์','เบส','เปียโน'].map(n=>`<div class="placeholder media m101-clip"><div class="playIcon">▶</div><strong>คลิปตัวอย่าง${n} · เร็ว ๆ นี้</strong><span>กำลังถ่าย</span></div>`).join('')}</div>
@@ -23,22 +23,22 @@ return `<section class="m101-hero">
 <section class="m101-block" id="inside"><h2>ในเล่มแรกมีอะไร</h2>
  <div class="m101-cards">
   <a class="m101-card" href="/learn/drums"><strong>กลอง</strong><span>บทที่ 1 บทนำกลอง · บทที่ 2 ลูกส่ง</span><small>เมโทรนอมพร้อมกรูฟ A/B · ฝึกนับ 4/4 และ 6/8</small></a>
-  <a class="m101-card" href="/learn/guitar"><strong>กีตาร์</strong><span>ภารกิจ 3 วัน: Ode to Joy</span><small>คอร์ดย่อ แล้วค่อยเป็นคอร์ดเต็ม</small></a>
-  <a class="m101-card" href="/learn/piano"><strong>เปียโน</strong><span>ภารกิจ 3 วัน: Ode to Joy</span><small>มือขวา มือซ้าย แล้วสองมือ</small></a>
-  <a class="m101-card" href="/learn/bass"><strong>เบส</strong><span>ภารกิจ 3 วัน: Ode to Joy</span><small>เล่นตามกระเดื่อง แล้วเล่นเป็นวง</small></a>
+  <a class="m101-card" href="/learn/guitar"><strong>กีตาร์</strong><span>บทเรียนเริ่มต้น</span><small>คอร์ดย่อ แล้วค่อยเป็นคอร์ดเต็ม · รูปตารางคอร์ด</small></a>
+  <a class="m101-card" href="/learn/piano"><strong>เปียโน</strong><span>บทเรียนเริ่มต้น</span><small>มือซ้าย แล้วสองมือ · รูปคีย์บอร์ด</small></a>
+  <a class="m101-card" href="/learn/bass"><strong>เบส</strong><span>บทเรียนเริ่มต้น</span><small>รากคอร์ดตามกระเดื่อง · แท็บเบส</small></a>
   <a class="m101-card" href="/learn/chords"><strong>ทุกเครื่อง</strong><span>หาคอร์ดเองจากเว็บ</span><small>อ่านหน้าคอร์ดจากเว็บคอร์ด แล้วเล่นตาม</small></a>
  </div>
- <div class="m101-split m101-split3"><div><strong>อ่านได้เลย</strong><p>กลอง 1.1–1.2 · บทนำและวันที่ 1 ของกีตาร์ เปียโน เบส · หน้าร่วมกัน</p></div><div><strong>สมัครฟรี</strong><p>กลอง 1.3–1.4 · วันที่ 2 ของกีตาร์ เปียโน เบส</p></div><div><strong>สมาชิกแบบชำระเงิน</strong><p>บทเรียนกลองส่วนที่เหลือ · วันที่ 3 และพลาดบ่อยของเครื่องอื่น</p></div></div>
+ <div class="m101-split m101-split3"><div><strong>อ่านได้เลย</strong><p>กลอง 1.1–1.2 · บทนำและขั้นที่ 1 ของกีตาร์ เปียโน เบส · หน้าร่วมกัน</p></div><div><strong>สมัครฟรี</strong><p>กลอง 1.3–1.4 · ขั้นที่ 2 ของกีตาร์ เปียโน เบส</p></div><div><strong>สมาชิกแบบชำระเงิน</strong><p>บทเรียนกลองส่วนที่เหลือ · ขั้นที่ 3 และพลาดบ่อยของเครื่องอื่น</p></div></div>
 </section>
 <section class="m101-block" id="pricing"><h2>ราคา</h2>
- <div class="m101-priceHold"><strong>${esc(cfg.title)}</strong><p>${esc(cfg.text)}</p>${inUser?'':`<a class="primary" href="/register?next=/learn/drums">สมัครฟรี</a>`}</div>
+ <div class="m101-priceHold"><strong>${esc(cfg.title)}</strong><p>${esc(cfg.text)}</p>${inUser?'':`<a class="primary" href="/register?next=/learn">สมัครฟรี</a>`}</div>
 </section>
 <section class="m101-block m101-about"><h2>ใครเขียน</h2><p>เขียนโดยจีน คนที่ฝึกดนตรีเองมาโดยไม่ได้เรียนสายดนตรี ชวนเริ่มจากสิ่งที่ลองเล่นตามได้</p></section>`}
 
 function form(kind){const reg=kind==='register',next=safeNext(qs().get('next'));
 return `<div class="card m101-form"><h1>${reg?'สมัครฟรี':'เข้าสู่ระบบ'}</h1><p>${reg?'ใช้แค่ชื่อผู้ใช้กับรหัสผ่าน ไม่ต้องใช้อีเมลหรือบัตร':'ใส่ชื่อผู้ใช้กับรหัสผ่านที่สมัครไว้'}</p>
 <form id="m101-auth" novalidate>
- <label>ชื่อผู้ใช้<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" placeholder="เช่น jean_drums"></label>
+ <label>ชื่อผู้ใช้<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" placeholder="เช่น jean_music"></label>
  ${reg?'<small class="m101-help">3–20 ตัว ใช้ a–z ตัวเล็ก ตัวเลข และ _</small>':''}
  <label>รหัสผ่าน<input name="password" type="password" autocomplete="${reg?'new-password':'current-password'}" required minlength="${reg?8:1}" maxlength="128"></label>
  ${reg?'<label>ยืนยันรหัสผ่าน<input name="password2" type="password" autocomplete="new-password" required></label><small class="m101-help">อย่างน้อย 8 ตัวอักษร</small>':''}
