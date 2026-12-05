@@ -34,27 +34,27 @@ From the live production site, signed out.
 
 **Landing page (mobile)**
 
-![Music 101 landing page on a mobile screen](docs/screenshots/landing-mobile.jpg)
+![Music 101 landing page on a mobile screen](docs/screenshots/landing-mobile.svg)
 
 **Landing page (desktop)**
 
-![Music 101 landing page on a desktop screen](docs/screenshots/landing-desktop.jpg)
+![Music 101 landing page on a desktop screen](docs/screenshots/landing-desktop.svg)
 
 **Public lesson (drums 1.1)**
 
-![Public drums lesson 1.1, readable without an account](docs/screenshots/drums-1.1-public.jpg)
+![Public drums lesson 1.1, readable without an account](docs/screenshots/drums-1.1-public.svg)
 
 **Account-tier sign-up prompt (drums 1.3)**
 
-![Drums lesson 1.3 showing the free sign-up prompt](docs/screenshots/drums-1.3-signup-prompt.jpg)
+![Drums lesson 1.3 showing the free sign-up prompt](docs/screenshots/drums-1.3-signup-prompt.svg)
 
 **Paid-tier lock (drums 1.5)**
 
-![Drums lesson 1.5 locked, with the title still visible](docs/screenshots/drums-1.5-paid-lock.jpg)
+![Drums lesson 1.5 locked, with the title still visible](docs/screenshots/drums-1.5-paid-lock.svg)
 
 **Guitar (public intro and day 1; later days locked)**
 
-![Guitar page with public units open and later units locked](docs/screenshots/guitar.jpg)
+![Guitar page with public units open and later units locked](docs/screenshots/guitar.svg)
 
 ## Features
 
