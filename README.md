@@ -1,16 +1,18 @@
 # Music 101
 
-A bilingual (Thai/English) beginner music-learning web app for drums, guitar, bass, and piano.
+A Thai-first beginner music-learning web app. Drums, guitar, piano, and bass are presented equally, and the lessons use visual diagrams: piano keyboards with the keys to press highlighted, guitar chord-grip charts, and bass fret-number tabs.
 
-**Live site:** [https://music101-drums-prototype.vercel.app](https://music101-drums-prototype.vercel.app)
+**Live site:** [https://music-101-prototype.vercel.app](https://music-101-prototype.vercel.app)
+
+The earlier address, [https://music101-drums-prototype.vercel.app](https://music101-drums-prototype.vercel.app), still works and serves the same site. Both are aliases of one Vercel deployment. Sign-in sessions are per address, so an account created on one address needs a fresh login on the other.
 
 This repository is a public showcase of how the site handles sign-up, login, and three-tier lesson access. It is not the full production tree: lesson bodies, encryption keys, and deployment secrets are not included.
 
 ## เกี่ยวกับโปรเจกต์
 
-Music 101 เป็นเว็บเรียนดนตรีสำหรับมือใหม่ ใช้ได้ทั้งภาษาไทยและอังกฤษ ครอบคลุมกลอง กีตาร์ เบส และเปียโน มีทั้งบทที่อ่านได้โดยไม่ต้องสมัคร บทที่ต้องมีบัญชีฟรี และบทที่ต้องมีสิทธิ์แบบชำระเงิน
+Music 101 เป็นเว็บเรียนดนตรีสำหรับมือใหม่ ครอบคลุมกลอง กีตาร์ เปียโน และเบส เท่า ๆ กัน หน้า “บทเรียนทั้งหมด” แสดงทั้งสี่เครื่องพร้อมบทของแต่ละเครื่อง เปียโนใช้รูปคีย์บอร์ดไฮไลต์คีย์ที่ต้องกด กีตาร์ใช้ตารางคอร์ด และเบสใช้แท็บเลขช่อง มีทั้งบทที่อ่านได้โดยไม่ต้องสมัคร บทที่ต้องมีบัญชีฟรี และบทที่ต้องมีสิทธิ์แบบชำระเงิน
 
-เว็บจริงเปิดให้เข้าดูได้แล้วที่ลิงก์ด้านบน ระบบจ่ายเงินยังปิดอยู่ และยังไม่ประกาศราคา วางแผนเปิดตัวอย่างเป็นทางการช่วงต้นปี 2027
+เว็บจริงเปิดให้เข้าดูได้แล้วที่ลิงก์ด้านบน บทที่ 3 “เพลงจริง” ของกลองยังรอตัดสินใจและยังไม่เปิดให้เรียน ระบบจ่ายเงินยังปิดอยู่ และยังไม่ประกาศราคา วางแผนเปิดตัวอย่างเป็นทางการช่วงต้นปี 2027
 
 งานนี้เป็นของ Jirapat Piyapanee (จีน) รหัสในรีโปนี้เป็นตัวอย่างสถาปัตยกรรม ไม่ใช่โอเพนซอร์ส ดูรายละเอียดใน [LICENSE](LICENSE)
 
@@ -24,21 +26,41 @@ Each lesson unit is one of three tiers:
 | **Account** | Anyone with a free username/password account | A short sign-up prompt if they are signed out; the lesson after they register or log in |
 | **Paid** | Accounts with a paid grant | The title and table of contents stay visible; the body stays locked until a grant is present |
 
-In the current pre-launch build, public units include drums 1.1–1.2, the intro and day 1 of guitar, bass, and piano, and shared pages such as chords. Account-tier examples include drums 1.3–1.4. Paid-tier examples include drums 1.5. The exact split can still change before launch.
+In the current pre-launch build, public units include drums 1.1–1.2, the intro and step 1 of guitar, piano, and bass, and shared pages such as chords. Account-tier examples include drums 1.3–1.4 and step 2 of the guitar, piano, and bass pages. Paid-tier examples include drums 1.5 and step 3 of those pages. Chapter 3 of the drums track (real songs) is marked “pending decision” and cannot be opened by anyone. The exact split can still change before launch.
 
 Checkout is disabled on the live site. There is no live payment, and the `/join` page shows a price placeholder (“ราคาเร็ว ๆ นี้” / “price coming soon”) rather than a firm price.
 
 ## Screenshots
 
-From the live production site, signed out.
+From the live production site. Unless noted, the shots are signed out.
 
 **Landing page (mobile)**
 
 ![Music 101 landing page on a mobile screen](docs/screenshots/landing-mobile.svg)
 
-**Landing page (desktop)**
+**Landing page (desktop)** — the practice room lists all four instruments
 
 ![Music 101 landing page on a desktop screen](docs/screenshots/landing-desktop.svg)
+
+**All lessons — four instruments side by side**
+
+![The lessons menu with drums, guitar, piano, and bass shown equally, each with its own chapters](docs/screenshots/lessons-menu.svg)
+
+**Drums chapter 3 — real songs marked “pending decision”, greyed out and not openable**
+
+![Drums chapter 3 with its three songs struck through and marked as pending a decision](docs/screenshots/drums-ch03-pending.svg)
+
+**Piano — keyboard diagrams with the keys to press highlighted** (cropped to the diagrams; from a free account, since step 2 is account-tier)
+
+![Piano keyboard diagrams with highlighted keys](docs/screenshots/piano.svg)
+
+**Guitar — chord-grip diagrams (step 1 is public; later steps are locked)**
+
+![Guitar chord grip diagrams in step 1](docs/screenshots/guitar.svg)
+
+**Bass — fret-number tab (step 1 is public)**
+
+![Bass tab with fret numbers on a four-line staff](docs/screenshots/bass.svg)
 
 **Public lesson (drums 1.1)**
 
@@ -52,13 +74,10 @@ From the live production site, signed out.
 
 ![Drums lesson 1.5 locked, with the title still visible](docs/screenshots/drums-1.5-paid-lock.svg)
 
-**Guitar (public intro and day 1; later days locked)**
-
-![Guitar page with public units open and later units locked](docs/screenshots/guitar.svg)
-
 ## Features
 
-- Lessons for drums, guitar, bass, and piano, with a Thai-first UI
+- Lessons for drums, guitar, piano, and bass, shown equally, with a Thai-first UI
+- Diagrams drawn as SVG: piano keyboards with highlighted keys, guitar chord grips, and bass fret-number tabs
 - Free username sign-up and login (no email address required)
 - Access checks per unit, not only per instrument
 - Grants that can cover all instruments, one instrument, or a pack, and can expire
@@ -93,7 +112,7 @@ Included:
 
 Deliberately omitted:
 
-- Lesson source and lesson bodies, including `api/_m101_content.js` and the original `src/*.r7.*` files that the build reads
+- Lesson source and lesson bodies, including `api/_m101_content.js` and the original `src/*.r9.*` files that the build reads
 - Config that lists every unit's tier and placeholder prices
 - Secrets: content keys, session secrets, Blob tokens, `.env` files, and test-account files
 - The end-to-end test script, which asserts against lesson wording

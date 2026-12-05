@@ -28,7 +28,7 @@ for(const l of [...rC,...iC]){
   const start=region.indexOf(`{id:"${l.id}",title:`);if(start<0)throw new Error('lesson '+l.id);
   const m0=region.indexOf('markdown:`',start);const m1=region.indexOf('`,chapter:',m0);
   const lit=region.slice(m0+9,m1+1);if(eval(lit)!==l.markdown)throw new Error('literal mismatch '+l.id);
-  drums[l.id]=l.markdown;
+  if(!l.song)drums[l.id]=l.markdown; // round 9: ch03 songs are marked รอตัดสินใจ and never served
   // Strip every lesson body from the public bundle; all tiers are served only after the API access check.
   let rest=region.slice(m1+1);
   const tier=access('drums',[l.id]);
@@ -56,6 +56,29 @@ app=rep(app,'w.jsx("small",{children:r.member?"สมาชิก":"เรีย
 app=rep(app,'w.jsx("span",{className:o.member?"memberTag":"freeTag",children:o.member?"สมาชิก":"ฟรี"})',
  `w.jsx("span",{className:window.M101&&window.M101.tier("drums","drums",o.id)==="paid"?"memberTag":"freeTag",children:window.M101?${tierLabel}[window.M101.tier("drums","drums",o.id)]:""})`,'lesson tier label');
 app=rep(app,'iy.createRoot(document.getElementById("root")).render(','(window.M101_READY||Promise.resolve()).then(()=>{const c=window.M101&&window.M101.content;if(c&&c.drums)for(const l of Mn)if(typeof c.drums[l.id]==="string")l.markdown=c.drums[l.id];iy.createRoot(document.getElementById("root")).render(','render gate open');
+// ---------- round 9 (Jean's Dec 6 list): app name, 4 instruments equal, ch03 songs "รอตัดสินใจ" ----------
+app=rep(app,'w.jsx("span",{className:"brandMark",children:w.jsx(vo,{size:22})}),w.jsxs("span",{children:["MUSIC",w.jsx("span",{className:"accent",children:"101"}),w.jsx("small",{children:"เรียนกลองไปด้วยกัน"})]})',
+ 'w.jsx("span",{className:"brandMark",children:w.jsx(wo,{size:22})}),w.jsxs("span",{children:["Music ",w.jsx("span",{className:"accent",children:"101"}),w.jsx("small",{children:"เรียนดนตรีไปด้วยกัน"})]})','r9 brand');
+app=rep(app,'w.jsx(Ca,{to:"/learn/drums",children:"บทเรียน"})','w.jsx(Ca,{to:"/learn",children:"บทเรียน"})','r9 desktop lessons menu');
+app=rep(app,'w.jsx(Oe,{to:"/learn/drums",children:"บทเรียน"})','w.jsx(Oe,{to:"/learn",children:"บทเรียน"})','r9 mobile lessons menu');
+app=rep(app,'"MUSIC101 · ต้นแบบภายในเท่านั้น · ยังไม่เผยแพร่"','"Music 101"','r9 footer name');
+app=rep(app,'w.jsxs(Oe,{className:"instrument",to:"/learn/drums",children:[w.jsx(vo,{})," กลอง ",w.jsx("span",{children:"★ แนะนำ"}),w.jsx(as,{})]})',
+ '...[["drums","กลอง"],["guitar","กีตาร์"],["piano","เปียโน"],["bass","เบส"]].map(([k,n])=>w.jsxs(Oe,{className:"instrument",to:"/learn/"+k,children:[w.jsx(wo,{})," "+n+" ",w.jsx(as,{})]},k))','r9 instruments page');
+app=rep(app,'className:"container toolPage",children:[w.jsxs(Oe,{to:"/learn/drums",className:"back",children:[w.jsx(xo,{size:16})," บทเรียนกลอง"]})','className:"container toolPage",children:[w.jsxs(Oe,{to:"/learn",className:"back",children:[w.jsx(xo,{size:16})," บทเรียนทั้งหมด"]})','r9 metronome back');
+app=rep(app,'"เพลงจริง · โครงหน้าเท่านั้น"','"บทที่ 3 · เพลงจริง · รอตัดสินใจ"','r9 ch3 heading');
+app=rep(app,'i===3?"ลิขสิทธิ์ยังไม่เคลียร์ · ห้ามเผยแพร่"','i===3?"รอตัดสินใจ · ยังไม่เปิดให้เรียน"','r9 ch3 sub');
+app=rep(app,'i===3&&w.jsx("div",{className:"warning",children:"⚠️ ลิขสิทธิ์เพลงยังไม่เคลียร์ — ห้ามเผยแพร่หน้าเหล่านี้"})','i===3&&w.jsx("div",{className:"warning m101-pendingNote",children:"เพลงในบทนี้รอตัดสินใจ ยังไม่เปิดให้เรียน"})','r9 ch3 note');
+app=rep(app,'Mn.filter(r=>r.chapter===i).map(r=>w.jsxs(Oe,{className:"lessonRow",to:"/learn/drums/"+r.id,children:[',
+ 'Mn.filter(r=>r.chapter===i).map(r=>w.jsxs(r.song?"div":Oe,{className:"lessonRow"+(r.song?" m101-pending":""),"aria-disabled":r.song?"true":void 0,to:r.song?void 0:"/learn/drums/"+r.id,children:[','r9 catalog song rows');
+app=rep(app,`w.jsx("small",{children:window.M101?${tierLabel}[window.M101.tier("drums","drums",r.id)]:""})`,`w.jsx("small",{children:r.song?"รอตัดสินใจ":window.M101?${tierLabel}[window.M101.tier("drums","drums",r.id)]:""})`,'r9 catalog song label');
+app=rep(app,'!'+has('r.id')+'?w.jsx(ko,{size:17,className:"muted"})','r.song?null:!'+has('r.id')+'?w.jsx(ko,{size:17,className:"muted"})','r9 catalog song icon');
+app=rep(app,'m===1?"บทที่ 1 · บทนำกลอง":m===2?"บทที่ 2 · ลูกส่ง":"เพลงจริง"','m===1?"บทที่ 1 · บทนำกลอง":m===2?"บทที่ 2 · ลูกส่ง":"บทที่ 3 · เพลงจริง"','r9 sidebar ch3');
+app=rep(app,'Mn.filter(g=>g.chapter===m).map(g=>w.jsxs(Oe,{className:"sidebarLink "+(g.id===i?"current":""),to:"/learn/drums/"+g.id,children:[g.song?"♪":g.id," ",w.jsx("span",{children:g.title.replace(/ \\[(ฟรี|สมาชิก)\\]$/,"")}),',
+ 'Mn.filter(g=>g.chapter===m).map(g=>w.jsxs(g.song?"div":Oe,{className:"sidebarLink "+(g.id===i?"current":"")+(g.song?" m101-pending":""),"aria-disabled":g.song?"true":void 0,to:g.song?void 0:"/learn/drums/"+g.id,children:[g.song?"♪":g.id," ",w.jsx("span",{children:g.title.replace(/ \\[(ฟรี|สมาชิก)\\]$/,"")}),g.song&&w.jsx("small",{className:"m101-pendingTag",children:"รอตัดสินใจ"}),','r9 sidebar song rows');
+app=rep(app,'!'+has('g.id')+'&&w.jsx(ko,{size:12})','!g.song&&!'+has('g.id')+'&&w.jsx(ko,{size:12})','r9 sidebar song icon');
+app=rep(app,'if(!o)return w.jsxs("main",{className:"container",children:[w.jsx("h1",{children:"ไม่พบบทเรียน"}),',
+ 'if(!o||o.song)return w.jsxs("main",{className:"container"+(o?" m101-pendingPage":""),children:[w.jsx("h1",{children:o?o.title.replace(/ \\[(ฟรี|สมาชิก)\\]$/,""):"ไม่พบบทเรียน"}),o&&w.jsx("p",{className:"m101-pendingTag",children:"รอตัดสินใจ · ยังไม่เปิดให้เรียน"}),','r9 song page pending');
+app=rep(app,'c<Mn.length-1?w.jsxs(Oe,{className:"primary",to:"/learn/drums/"+Mn[c+1].id','c<Mn.length-1&&!Mn[c+1].song?w.jsxs(Oe,{className:"primary",to:"/learn/drums/"+Mn[c+1].id','r9 next skips songs');
 if(!app.trimEnd().endsWith('}));'))throw new Error('unexpected app.js tail');
 app=app.trimEnd()+'});\n';
 W('assets/app.js',app);
@@ -65,7 +88,7 @@ const ex=require('./tools-extract.cjs');const {PAGES,icon}=ex;
 const sess={},pub={};
 for(const [id,P] of Object.entries(PAGES)){
   const instr=cfg.pages[id]||'shared';
-  const head=P.goal?`<div class="ss-brief"><p><strong>เป้าหมาย:</strong> ${P.goal}</p><p><strong>ต้องมี:</strong> ${P.need}</p><a class="outline ss-metro" href="/tools/metronome">เปิดเมโทรนอม ${icon.next}</a></div>${P.info.map(t=>`<blockquote class="ss-info"><p>${t}</p></blockquote>`).join('')}`:'';
+  const head=P.need?`<div class="ss-brief">${P.goal?`<p><strong>เป้าหมาย:</strong> ${P.goal}</p>`:''}<p><strong>ต้องมี:</strong> ${P.need}</p><a class="outline ss-metro" href="/tools/metronome">เปิดเมโทรนอม ${icon.next}</a></div>${P.info.map(t=>`<blockquote class="ss-info"><p>${t}</p></blockquote>`).join('')}`:'';
   const cuts=[];const re=/<section class="ss-day" id="([^"]+)"|<h2 class="ss-h2" id="(mistakes)"/g;let x;
   while((x=re.exec(P.body)))cuts.push({at:x.index,id:x[1]||x[2]});
   const chunks=[{id:'intro',html:head+P.body.slice(0,cuts.length?cuts[0].at:P.body.length)}];
@@ -78,10 +101,10 @@ for(const [id,P] of Object.entries(PAGES)){
     sess[id][c.id]=c.html;}
   pub[id]={title:P.title,meta:P.meta,crumb:P.crumb,days:P.days,toc:P.toc,instrument:instr,units};
 }
-let ss=fs.readFileSync(path.join(__dirname,'src/sessions.r7.js'),'utf8');
+let ss=fs.readFileSync(path.join(__dirname,'src/sessions.r9.js'),'utf8');
 const s0=ss.indexOf('const c=s=>'),s1=ss.indexOf('const idFor=');
 ss=ss.slice(0,s0)+'/* round 8: lesson bodies are not public here; /api/content sends each unit only after its access check. */\nconst PAGES='+JSON.stringify(pub)+';\n'+ss.slice(s1);
-ss=rep(ss,"const head=P.goal?`<div class=\"ss-brief\"><p><strong>เป้าหมาย:</strong> ${P.goal}</p><p><strong>ต้องมี:</strong> ${P.need}</p><a class=\"outline ss-metro\" href=\"/tools/metronome\">เปิดเมโทรนอม ${icon.next}</a></div>${P.info.map(t=>`<blockquote class=\"ss-info\"><p>${t}</p></blockquote>`).join('')}`:'';",
+ss=rep(ss,"const head=P.need?`<div class=\"ss-brief\">${P.goal?`<p><strong>เป้าหมาย:</strong> ${P.goal}</p>`:''}<p><strong>ต้องมี:</strong> ${P.need}</p><a class=\"outline ss-metro\" href=\"/tools/metronome\">เปิดเมโทรนอม ${icon.next}</a></div>${P.info.map(t=>`<blockquote class=\"ss-info\"><p>${t}</p></blockquote>`).join('')}`:'';",
  "const M=window.M101,C=(M&&M.content&&M.content.sessions&&M.content.sessions[id])||{};\n const unit=u=>{const h=C[u.id];if(typeof h==='string')return u.tier==='paid'?`<div class=\"m101-paid\">${h}${M.wm()}</div>`:h;const L=M?M.lockInfo(P.instrument,u.id,id):{title:'',text:'',hint:'',actions:[]};return `<section class=\"ss-day m101-lockedUnit\"${u.id==='intro'?'':` id=\"${u.id}\"`}>${u.tag?`<p class=\"ss-dayTag\">${u.tag}</p>`:''}<h2 class=\"ss-h2\">${u.title}</h2><div class=\"m101-lockBox${L.kind==='signup'?' m101-signup':''}\"><span class=\"m101-lockIcon\" aria-hidden=\"true\">${L.kind==='signup'?'🎵':'🔒'}</span><div><strong>${L.title}</strong><p>${L.text}</p><div class=\"m101-lockActions\">${L.actions.map((a,k)=>`<a class=\"${k?'outline':'primary'}\" href=\"${a.href}\">${a.label}</a>`).join('')}</div></div></div></section>`};\n const head='';",'session head');
 ss=rep(ss,'${head}${P.body}','${head}${P.units.map(unit).join(\'\')}','session body');
 ss=rep(ss,'\nstart();\n','\n(window.M101_READY||Promise.resolve()).then(start);\n','session start');
